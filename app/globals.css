@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #0b1020;
+  --surface: rgba(18, 24, 45, 0.8);
+  --surface-strong: #111936;
+  --text: #eef2ff;
+  --muted: #b4bfdc;
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.18);
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(124, 58, 237, 0.22), transparent 30%),
+    linear-gradient(180deg, #0b1020 0%, #070b16 100%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+}
+
+.section-shell {
+  @apply mx-auto max-w-6xl px-6 py-20 sm:px-8 lg:px-10;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  @apply rounded-3xl;
+}
+
+.pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  @apply rounded-full px-3 py-1 text-sm;
+}
+
+.section-title {
+  @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+}
+
+.section-copy {
+  color: var(--muted);
+  @apply mt-4 max-w-2xl text-base leading-7;
+}
+
+.link-arrow::after {
+  content: '↗';
+  @apply ml-2 inline-block transition-transform duration-200;
+}
+
+.link-arrow:hover::after {
+  transform: translate(2px, -2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out;
+}
